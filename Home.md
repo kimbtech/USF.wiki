@@ -111,6 +111,6 @@ If one uses the MVC-Pattern one can easily export and import the application mod
 Afterwards the model can be exported using the `USFParser` and also recreated from an export.
 
 The implementation of the `toAtom()` and `fromAtom()` methods should add all necessary attributes to the exported `Atom` and recreate all from an Atom. It can call the `toAtom()` and `fromAtom()` methods from other model classes.  
-It cloud be necessary to process object references some in a different way, because the object identity is not preserved during ex- and import.
+It cloud be necessary to process object some references in a different way, because the object identity is not preserved during ex- and import.
 
 
