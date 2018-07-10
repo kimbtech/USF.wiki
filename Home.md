@@ -1,6 +1,28 @@
 # USF Examples
 ## Basics
 
+```java
+import eu.kimb_technologies.usf.*;
+
+// adding data
+USFList list = new USFList();
+list.add( new USFPair( new Bool( true ), new USFInteger( -1220 ) ) );
+list.add( new USFString( "Hallo <name>" ) );
+	// also nested data allowed
+
+// USF export
+String usf = USFParser.toUSF( list );
+	// will be: [{true:-1220},"Hallo <name>"];
+
+// USF import
+Atom data = USFParser.parse( usf );
+
+USFList l = (USFList) data;
+("Hallo <name>").equals(
+	((USFString) l.get(1)).getValue()
+); // == true
+
+```
 
 
 ## Basic usage in classes
@@ -84,10 +106,11 @@ posImport.fromAtom( USFParser.parse("[12,33]") );
 
 ## MVC Ex- & Import
 
-Exporting and Importing a Model from MVC-Pattern.
+If one uses the MVC-Pattern one can easily export and import the application model. All model classes should implement the `USFSaveable`-Interface.
 
-- Each model class has to implement the `USFSaveavle`-Interface
-- E.g. the model class to export 
+Afterwards the model can be exported using the `USFParser` and also recreated from an export.
 
+The implementation of the `toAtom()` and `fromAtom()` methods should add all necessary attributes to the exported `Atom` and recreate all from an Atom. It can call the `toAtom()` and `fromAtom()` methods from other model classes.  
+It cloud be necessary to process object references some in a different way, because the object identity is not preserved during ex- and import.
 
 
